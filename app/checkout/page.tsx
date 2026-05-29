@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { FloatingAIPanel } from '@/components/FloatingAIPanel';
 import { AutomationCursor } from '@/components/AutomationCursor';
-import { CheckoutForm } from '@/components/CheckoutForm';
+
 import { useAutomation } from '@/lib/automation-context';
 import { delay, getElementCenter, scrollToElement } from '@/lib/utils';
 import { useRouter } from 'next/navigation';

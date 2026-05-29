@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAutomation } from '@/lib/automation-context';
 import { MousePointer2 } from 'lucide-react';
@@ -11,14 +11,18 @@ export const AutomationCursor = () => {
     const [jitter, setJitter] = useState({ x: 0, y: 0 });
 
     useEffect(() => {
-        setMounted(true);
+        // Use timeout to prevent synchronous state update in effect check
+        const t = setTimeout(() => setMounted(true), 0);
         const interval = setInterval(() => {
             setJitter({
                 x: (Math.random() - 0.5) * 2,
                 y: (Math.random() - 0.5) * 2,
             });
         }, 80);
-        return () => clearInterval(interval);
+        return () => {
+            clearTimeout(t);
+            clearInterval(interval);
+        };
     }, []);
 
     if (!mounted || !isAutomaning) return null;
@@ -49,8 +53,8 @@ export const AutomationCursor = () => {
             {/* Step label */}
             <div
                 className={`absolute top-6 left-4 px-2.5 py-1 rounded-md text-[9px] font-mono font-bold uppercase tracking-widest whitespace-nowrap border transition-colors duration-300 ${isPaused
-                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                        : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300'
+                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                    : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300'
                     }`}
             >
                 {isPaused ? '⏸ PAUSED' : `▶ ${currentStep.replaceAll('_', ' ')}`}

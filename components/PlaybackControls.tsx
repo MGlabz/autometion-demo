@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useAutomation } from '@/lib/automation-context';
-import { Pause, Play, RefreshCw, X } from 'lucide-react';
+import { Pause, Play, RefreshCw } from 'lucide-react';
 
 export const PlaybackControls = () => {
-    const { isAutomaning, isPaused, togglePause, startAutomation } = useAutomation();
+    const { isAutomaning, isPaused, togglePause } = useAutomation();
 
     if (!isAutomaning && !isPaused) return null;
 
